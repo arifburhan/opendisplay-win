@@ -11,49 +11,42 @@ It works with the free **OpenDisplay** app ([opendisplay.app](https://opendispla
 [Google Play](https://play.google.com/store/apps/details?id=com.peetzweg.opendisplay)),
 which so far only had a Mac version for the computer side. This is the Windows side.
 
-## Get started in 3 steps
+## Get started
 
-### 1. Download and unzip
+### 1. Install
 
-Download **OpenDisplay-Windows-x.y.z.zip** from the
-[latest release](https://github.com/vhdlmike-labs/opendisplay-win/releases/latest) and
-unzip it to a folder you keep, e.g. `Documents\OpenDisplay`.
+Download **OpenDisplay-Setup-x.y.z.exe** from the
+[latest release](https://github.com/arifburhan/opendisplay-win/releases/latest) and
+run it. Setup installs the app, the virtual screen driver (it makes the device an
+*extra* monitor instead of a copy of your main one) and, for Android devices on
+USB, Android's `adb`. Click **Yes** / **Install** in the Windows prompts.
 
-### 2. Install the virtual screen (once)
-
-Double-click **`Install virtual display.cmd`** and click **Yes** in the Windows
-prompts. This adds an invisible extra monitor to Windows, which the iPad then
-shows. Without it, the iPad can only mirror your main screen.
-
-> Windows may say *"Windows protected your PC"* because the app is not
+> Windows may say *"Windows protected your PC"* because Setup is not
 > code-signed. Click **More info** > **Run anyway**.
 
-### 3. Connect
+### 2. Connect
 
-1. Open the **OpenDisplay** app on the iPad/iPhone.
+1. Open the **OpenDisplay** app on the device
+   ([App Store](https://apps.apple.com/us/app/opendisplay/id6780264891) for
+   iPad/iPhone, [Google Play](https://play.google.com/store/apps/details?id=com.peetzweg.opendisplay) for Android).
 2. Plug in the USB cable, or stay on the same Wi-Fi as the PC.
-3. Double-click **`OpenDisplay.exe`**.
+3. Start **OpenDisplay** from the Start menu (Setup can start it for you).
 
-After a few seconds the iPad becomes your second screen, and Windows shows a
+After a few seconds the device becomes your second screen, and Windows shows a
 notification. Arrange it left or right of your monitor in **Settings > System >
 Display**, like any monitor; Windows remembers where you put it.
 
-For USB, Windows needs Apple's device support, which comes with the
-**Apple Devices** app from the Microsoft Store (or iTunes). Wi-Fi needs nothing extra.
+**USB to an iPad/iPhone** needs Apple's device support, which comes with the
+**Apple Devices** app from the Microsoft Store (or iTunes).
 
-### Android
+**USB to an Android device** needs USB debugging, once: on the device open
+*Settings > About*, tap *Build number* 7 times, then turn on *Developer options >
+USB debugging*. Plug in the cable and tap **Allow** on the "Allow USB debugging?"
+prompt. OpenDisplay then uses the cable by itself.
 
-Wi-Fi works as with an iPad. For the **USB cable**:
+Wi-Fi needs nothing extra.
 
-1. Install Android's `adb` once, e.g. `winget install Google.PlatformTools` (or
-   put `adb.exe` in an `adb` folder next to `OpenDisplay.exe`).
-2. On the device: *Settings > About > Build number*, tap it 7 times, then turn
-   on *Developer options > USB debugging*.
-3. Plug in the cable and tap **Allow** on the "Allow USB debugging?" prompt.
-
-OpenDisplay then uses the cable by itself (*Connection > Automatic* or *USB cable
-only*). Run `Install virtual display.cmd` again after updating from 0.2.6 or
-older: that adds Android screen sizes to the virtual screen.
+**Uninstall:** *Settings > Apps > Installed apps > OpenDisplay for Windows*.
 
 ## The tray icon
 
@@ -109,13 +102,13 @@ Click the icon (left or right button) to open the menu:
 | Icon stays grey | Open the OpenDisplay app on the device and keep it in front. For Wi-Fi: same network, and on the iPad allow *Settings > Privacy & Security > Local Network > OpenDisplay*. When Windows asks whether OpenDisplay may use the network, allow it. |
 | Icon stays grey on Wi-Fi, but the device's address is reachable | The PC and the device are on different subnets (a mesh or range extender can do that; compare the first three numbers of their IP addresses). Devices are found only within one subnet: use the cable, or run `opendisplay-win.exe run --to <device ip> --stay --wait`. |
 | Android: USB not found | Turn on USB debugging (see [Android](#android)), allow the prompt on the device, and check `opendisplay-win.exe list` shows it under *Android devices on USB*. |
-| Icon is amber and the iPad mirrors | Run `Install virtual display.cmd` again. It also repairs the virtual screen if it got stuck. |
+| Icon is amber and the device mirrors | Choose **Install virtual display driver...** in the tray menu, or run Setup again. It also repairs the virtual screen if it got stuck. |
 | The iPad disconnects every second or two | Another computer or a second copy of OpenDisplay is connected to the same iPad. Only one can use it at a time. |
 | USB not found | Install the **Apple Devices** app (Microsoft Store), unlock the iPad, and tap *Trust* if it asks. |
-| Anything else | Turn on **Write log file** in the menu, reproduce the problem, then **Open log file** and include it in an [issue](https://github.com/vhdlmike-labs/opendisplay-win/issues). |
+| Anything else | Turn on **Write log file** in the menu, reproduce the problem, then **Open log file** and include it in an [issue](https://github.com/arifburhan/opendisplay-win/issues). |
 
-**Uninstall:** quit OpenDisplay, double-click `Uninstall virtual display.cmd`,
-then delete the folder.
+**Uninstall:** *Settings > Apps > Installed apps > OpenDisplay for Windows*. It
+also removes the virtual screen driver if Setup installed it.
 
 **Privacy and security:** everything stays between your PC and your device.
 There is no account and no cloud. The picture is sent unencrypted (like all
@@ -261,7 +254,18 @@ cargo test                 # runs the Windows test exe (works from WSL)
 
 The results are static executables in `target/x86_64-pc-windows-gnullvm/release/`
 (`OpenDisplay.exe`, `opendisplay-win.exe`). `scripts/package.sh` builds the
-release zip in `dist/`.
+portable release zip in `dist/`.
+
+The Setup is built on Windows (rustup with the `x86_64-pc-windows-gnullvm`
+target, llvm-mingw, Python 3 and Inno Setup 6, e.g.
+`winget install JRSoftware.InnoSetup`):
+
+```
+powershell -ExecutionPolicy Bypass -File scripts\build-installer.ps1
+```
+
+It downloads the driver and Android Platform-Tools from pinned, checksum-verified
+URLs and writes `dist\OpenDisplay-Setup-<version>.exe` plus its `.sha256`.
 
 ### Known limitations
 
