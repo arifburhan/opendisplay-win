@@ -16,11 +16,12 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
+      VALUE "CompanyName", "TARHAN AI WORKS"
       VALUE "FileDescription", "OpenDisplay sender for Windows"
       VALUE "ProductName", "OpenDisplay for Windows"
       VALUE "FileVersion", VER_STRING
       VALUE "ProductVersion", VER_STRING
-      VALUE "LegalCopyright", "GPL-3.0-only"
+      VALUE "LegalCopyright", "Copyright (C) 2026 Arif Burhan TARHAN, TARHAN AI WORKS. GPL-3.0-only."
     END
   END
   BLOCK "VarFileInfo"

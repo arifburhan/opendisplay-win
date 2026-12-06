@@ -1,5 +1,7 @@
 # OpenDisplay for Windows
 
+*Windows edition with Android support and installer by Arif Burhan TARHAN, TARHAN AI WORKS.*
+
 **Use your iPad, iPhone or Android tablet/phone as a second screen for your
 Windows PC.** Connect it with a USB cable or over Wi-Fi, then drag windows onto
 it like onto any other monitor. Touch, scrolling and Apple Pencil work on the device.

@@ -8,7 +8,7 @@
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\build-installer.ps1
 param(
-    [string]$Suffix = "android.1",
+    [string]$Suffix = "android.2",
     [string]$LlvmMingw = "",
     [string]$Iscc = ""
 )

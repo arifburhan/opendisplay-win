@@ -1,5 +1,6 @@
 OpenDisplay for Windows
 =======================
+by Arif Burhan TARHAN - TARHAN AI WORKS
 
 Use an iPad, iPhone or Android tablet/phone as a second screen for this
 Windows PC, over a USB cable or Wi-Fi, with the free OpenDisplay app
@@ -76,12 +77,17 @@ Everything stays between this PC and your device: no account, no cloud.
 The picture is sent unencrypted, so use the cable or a network you trust.
 
 
-Licenses
---------
-OpenDisplay for Windows is free software under the GNU GPL v3
-(LICENSE.txt), based on opendisplay-win
-(https://github.com/vhdlmike-labs/opendisplay-win) and the OpenDisplay
-protocol code (https://github.com/peetzweg/opendisplay, GPL-3.0).
+Credits and licenses
+--------------------
+OpenDisplay for Windows is developed and published by TARHAN AI WORKS:
+Android support, the Windows installer, packaging and fixes.
+Copyright (C) 2026 Arif Burhan TARHAN, TARHAN AI WORKS.
+
+It is free software under the GNU GPL v3 (LICENSE.txt). It builds on:
+- opendisplay-win by vhdlmike-labs, the Windows sender it started from
+  (https://github.com/vhdlmike-labs/opendisplay-win);
+- the OpenDisplay project's protocol code and device apps
+  (https://github.com/peetzweg/opendisplay, GPL-3.0).
 The virtual display driver is "Virtual Display Driver" by
 VirtualDrivers/MikeTheTech (MIT, driver\LICENSE.txt).
 adb is part of Android SDK Platform-Tools by Google (adb\NOTICE.txt).
