@@ -1,12 +1,13 @@
 # OpenDisplay for Windows
 
-**Use your iPad or iPhone as a second screen for your Windows PC.** Connect it
-with a USB cable or over Wi-Fi, then drag windows onto it like onto any other
-monitor. Touch, scrolling and Apple Pencil work on the device.
+**Use your iPad, iPhone or Android tablet/phone as a second screen for your
+Windows PC.** Connect it with a USB cable or over Wi-Fi, then drag windows onto
+it like onto any other monitor. Touch, scrolling and Apple Pencil work on the device.
 
 It works with the free **OpenDisplay** app ([opendisplay.app](https://opendisplay.app),
-[App Store](https://apps.apple.com/us/app/opendisplay/id6780264891)), which so
-far only had a Mac version for the computer side. This is the Windows side.
+[App Store](https://apps.apple.com/us/app/opendisplay/id6780264891),
+[Google Play](https://play.google.com/store/apps/details?id=com.peetzweg.opendisplay)),
+which so far only had a Mac version for the computer side. This is the Windows side.
 
 ## Get started in 3 steps
 
@@ -37,6 +38,20 @@ Display**, like any monitor; Windows remembers where you put it.
 
 For USB, Windows needs Apple's device support, which comes with the
 **Apple Devices** app from the Microsoft Store (or iTunes). Wi-Fi needs nothing extra.
+
+### Android
+
+Wi-Fi works as with an iPad. For the **USB cable**:
+
+1. Install Android's `adb` once, e.g. `winget install Google.PlatformTools` (or
+   put `adb.exe` in an `adb` folder next to `OpenDisplay.exe`).
+2. On the device: *Settings > About > Build number*, tap it 7 times, then turn
+   on *Developer options > USB debugging*.
+3. Plug in the cable and tap **Allow** on the "Allow USB debugging?" prompt.
+
+OpenDisplay then uses the cable by itself (*Connection > Automatic* or *USB cable
+only*). Run `Install virtual display.cmd` again after updating from 0.2.6 or
+older: that adds Android screen sizes to the virtual screen.
 
 ## The tray icon
 
@@ -90,6 +105,8 @@ Click the icon (left or right button) to open the menu:
 | Problem | Try this |
 |---|---|
 | Icon stays grey | Open the OpenDisplay app on the device and keep it in front. For Wi-Fi: same network, and on the iPad allow *Settings > Privacy & Security > Local Network > OpenDisplay*. When Windows asks whether OpenDisplay may use the network, allow it. |
+| Icon stays grey on Wi-Fi, but the device's address is reachable | The PC and the device are on different subnets (a mesh or range extender can do that; compare the first three numbers of their IP addresses). Devices are found only within one subnet: use the cable, or run `opendisplay-win.exe run --to <device ip> --stay --wait`. |
+| Android: USB not found | Turn on USB debugging (see [Android](#android)), allow the prompt on the device, and check `opendisplay-win.exe list` shows it under *Android devices on USB*. |
 | Icon is amber and the iPad mirrors | Run `Install virtual display.cmd` again. It also repairs the virtual screen if it got stuck. |
 | The iPad disconnects every second or two | Another computer or a second copy of OpenDisplay is connected to the same iPad. Only one can use it at a time. |
 | USB not found | Install the **Apple Devices** app (Microsoft Store), unlock the iPad, and tap *Trust* if it asks. |
